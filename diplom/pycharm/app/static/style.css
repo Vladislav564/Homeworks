@@ -1,0 +1,1403 @@
+/* ======================================== */
+/* КРУПНЫЕ СЕКЦИИ САЙТА (site_sections)     */
+/* ======================================== */
+
+.sections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);  /* 3 колонки на десктопе */
+    gap: 24px;
+    margin-top: 30px;
+}
+
+/* Карточка секции */
+.section-card {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 220px;  /* Фиксированная высота вместо aspect-ratio */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #151B28;
+    background-size: cover;
+    background-position: center;
+}
+
+.section-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.section-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease;
+}
+
+.section-card:hover .section-bg {
+    transform: scale(1.05);
+}
+
+.section-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top,
+        rgba(0, 0, 0, 0.9) 0%,
+        rgba(0, 0, 0, 0.6) 50%,
+        rgba(0, 0, 0, 0.1) 100%);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 60%;
+}
+
+.section-icon {
+    font-size: 36px;
+    margin-bottom: 8px;
+    opacity: 0.95;
+}
+
+.section-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    margin: 0 0 6px 0;
+    letter-spacing: 0.5px;
+}
+
+.section-description {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0 0 12px 0;
+    line-height: 1.4;
+}
+
+.section-count {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    color: white;
+    background: rgba(59, 130, 246, 0.8);
+    padding: 5px 12px;
+    border-radius: 30px;
+    width: fit-content;
+    backdrop-filter: blur(4px);
+}
+
+/* Пустое состояние */
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    background: #151B28;
+    border-radius: 12px;
+    color: #8A94A8;
+}
+
+/* Галерея */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    background: #151B28;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-4px);
+}
+
+.gallery-placeholder {
+    height: 150px;
+    background: linear-gradient(135deg, #1a1f2e, #151B28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+}
+
+.gallery-info {
+    padding: 12px;
+}
+
+.gallery-telescope {
+    font-size: 12px;
+    color: #8A94A8;
+    margin-bottom: 4px;
+}
+
+.gallery-title {
+    font-size: 14px;
+    color: #E8EDF2;
+}
+
+/* Событие дня */
+.today-event {
+    background: linear-gradient(135deg, #1a1f2e, #151B28);
+    border-radius: 16px;
+    margin: 20px 0;
+    padding: 30px;
+}
+
+.today-event-content {
+    text-align: center;
+}
+
+.today-event-icon {
+    font-size: 48px;
+}
+
+.today-event-year {
+    font-size: 18px;
+    color: #3B82F6;
+    margin: 10px 0;
+}
+
+.today-event-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.today-event-desc {
+    color: #8A94A8;
+}
+
+/* Карточка объекта */
+.object-card {
+    background: #151B28;
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+}
+
+.object-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.object-type {
+    color: #8A94A8;
+    margin: 8px 0;
+}
+
+.object-distance {
+    color: #3B82F6;
+    margin-top: 12px;
+}
+
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .sections-grid {
+        gap: 16px;
+    }
+
+    .section-name {
+        font-size: 18px;
+    }
+
+    .section-overlay {
+        padding: 16px;
+    }
+
+    .section-icon {
+        font-size: 28px;
+    }
+
+    .gallery-grid {
+        gap: 12px;
+    }
+}
+
+/* ======================================== */
+/* СТРАНИЦА ОТКРЫТИЯ (discovery_detail)     */
+/* ======================================== */
+
+/* Хлебные крошки */
+.breadcrumbs {
+    font-size: 14px;
+    color: #8A94A8;
+    margin: 20px 0 30px;
+}
+
+.breadcrumbs a {
+    color: #8A94A8;
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+    color: #3B82F6;
+}
+
+/* Заголовок статьи */
+.discovery-title {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+/* Мета-информация */
+.discovery-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+    align-items: center;
+}
+
+.discovery-category {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.discovery-date, .discovery-views {
+    font-size: 14px;
+    color: #8A94A8;
+}
+
+/* Главное изображение */
+.discovery-hero-image {
+    margin: 30px 0;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.discovery-hero-image img {
+    width: 100%;
+    max-width: 70%;
+    height: auto;
+    display: block;
+}
+
+.image-credit {
+    font-size: 12px;
+    color: #6B7280;
+    padding: 8px 12px;
+    background: #151B28;
+    text-align: right;
+}
+
+/* Краткое описание */
+.discovery-summary {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #A0AAB8;
+    margin: 30px 0;
+    padding-left: 20px;
+    border-left: 3px solid #3B82F6;
+}
+
+/* Полный текст */
+.discovery-content {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #E8EDF2;
+}
+
+.discovery-content h2 {
+    font-size: 28px;
+    margin: 40px 0 20px;
+}
+
+.discovery-content h3 {
+    font-size: 22px;
+    margin: 30px 0 15px;
+}
+
+.discovery-content p {
+    margin-bottom: 20px;
+}
+
+.discovery-content img {
+    max-width: 100%;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+/* Учёные */
+.discovery-scientists {
+    margin: 50px 0;
+    padding: 30px;
+    background: #151B28;
+    border-radius: 20px;
+}
+
+.discovery-scientists h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.scientists-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.scientist-card {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    background: #1a1f2e;
+    border-radius: 12px;
+    transition: transform 0.2s;
+}
+
+.scientist-card:hover {
+    transform: translateY(-2px);
+}
+
+.scientist-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.scientist-avatar-placeholder {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #2A3341;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+.scientist-info h4 {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.scientist-country {
+    font-size: 12px;
+    color: #8A94A8;
+}
+
+.scientist-role {
+    font-size: 12px;
+    color: #3B82F6;
+    margin-top: 4px;
+}
+
+/* Миссия */
+.discovery-mission {
+    margin: 40px 0;
+    padding: 30px;
+    background: linear-gradient(135deg, #1a1f2e, #151B28);
+    border-radius: 20px;
+}
+
+.discovery-mission h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.mission-card {
+    display: flex;
+    gap: 20px;
+}
+
+.mission-info h4 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.mission-date {
+    font-size: 14px;
+    color: #8A94A8;
+    margin: 10px 0;
+}
+
+.mission-link {
+    color: #3B82F6;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+/* Навигация между открытиями */
+.discovery-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin: 50px 0 30px;
+    padding-top: 30px;
+    border-top: 1px solid #2A3341;
+}
+
+.nav-prev, .nav-next {
+    color: #3B82F6;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.nav-prev:hover, .nav-next:hover {
+    transform: translateX(0);
+}
+
+.nav-prev:hover {
+    transform: translateX(-4px);
+}
+
+.nav-next:hover {
+    transform: translateX(4px);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .discovery-title {
+        font-size: 32px;
+    }
+
+    .discovery-summary {
+        font-size: 18px;
+    }
+
+    .discovery-content {
+        font-size: 16px;
+    }
+
+    .scientists-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ======================================== */
+/* СТРАНИЦА МИССИЙ                          */
+/* ======================================== */
+
+.missions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.mission-card {
+    background: #151B28;
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: block;
+}
+
+.mission-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.mission-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.mission-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 15px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+.mission-badge {
+    display: inline-block;
+    background: #3B82F6;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.mission-info {
+    padding: 20px;
+}
+
+.mission-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: #E8EDF2;
+    margin-bottom: 8px;
+}
+
+.mission-dates {
+    font-size: 13px;
+    color: #8A94A8;
+    margin-bottom: 8px;
+}
+
+.mission-agency {
+    font-size: 12px;
+    color: #3B82F6;
+    margin-bottom: 12px;
+}
+
+.mission-description {
+    font-size: 14px;
+    color: #A0AAB8;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.mission-stats {
+    font-size: 12px;
+    color: #8A94A8;
+}
+
+/* Детальная страница миссии */
+.mission-hero {
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 20px;
+    margin: 20px 0 30px;
+}
+
+.mission-hero-content {
+    padding: 30px;
+}
+
+.mission-title {
+    font-size: 48px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.mission-badges {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.mission-badge.agency {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+}
+
+.mission-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: #151B28;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stat-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #8A94A8;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: 600;
+    color: #3B82F6;
+}
+
+.mission-description-full {
+    margin: 30px 0;
+    line-height: 1.7;
+}
+
+.mission-description-full h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.back-link {
+    margin: 40px 0;
+}
+
+.btn-secondary {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #2A3341;
+    color: #E8EDF2;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: background 0.3s;
+}
+
+.btn-secondary:hover {
+    background: #3B82F6;
+    color: white;
+}
+
+/* Пагинация */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+    align-items: center;
+}
+
+.pagination a {
+    color: #3B82F6;
+    text-decoration: none;
+    padding: 8px 16px;
+    background: #151B28;
+    border-radius: 8px;
+}
+
+/* Поиск */
+.search-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ======================================== */
+/* СТРАНИЦА УЧЁНЫХ                          */
+/* ======================================== */
+
+.scientists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.scientist-card {
+    background: #151B28;
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: block;
+}
+
+.scientist-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.scientist-image {
+    height: 220px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1f2e, #151B28);
+}
+
+.scientist-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.scientist-image-placeholder {
+    font-size: 64px;
+    opacity: 0.5;
+}
+
+.scientist-info {
+    padding: 20px;
+}
+
+.scientist-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #E8EDF2;
+    margin-bottom: 8px;
+}
+
+.scientist-year, .scientist-country {
+    font-size: 13px;
+    color: #8A94A8;
+    margin-bottom: 5px;
+}
+
+.scientist-stats {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #3B82F6;
+}
+
+/* Детальная страница учёного */
+.scientist-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 40px;
+    margin: 30px 0 50px;
+}
+
+.scientist-title {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.scientist-detail-year, .scientist-detail-country {
+    font-size: 16px;
+    color: #8A94A8;
+    margin-bottom: 10px;
+}
+
+.scientist-detail-stats {
+    display: inline-block;
+    background: #1a1f2e;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    color: #3B82F6;
+    margin: 15px 0 20px;
+}
+
+.scientist-achievement, .scientist-biography {
+    margin: 25px 0;
+}
+
+.scientist-achievement h3, .scientist-biography h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #E8EDF2;
+}
+
+.scientist-achievement p, .scientist-biography p {
+    line-height: 1.6;
+    color: #A0AAB8;
+}
+
+.scientist-photo-column {
+    position: relative;
+}
+
+.scientist-photo {
+    border-radius: 20px;
+    overflow: hidden;
+    background: #151B28;
+}
+
+.scientist-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.scientist-photo-placeholder {
+    background: linear-gradient(135deg, #1a1f2e, #151B28);
+    border-radius: 20px;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.scientist-photo-placeholder span {
+    font-size: 64px;
+    opacity: 0.5;
+}
+
+.scientist-photo-placeholder p {
+    color: #8A94A8;
+    margin-top: 15px;
+}
+
+.scientist-role-badge {
+    display: inline-block;
+    background: #2A3341;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    margin-left: 8px;
+    color: #8A94A8;
+}
+
+.scientist-discoveries, .scientist-missions {
+    margin: 50px 0;
+}
+
+.scientist-discoveries h2, .scientist-missions h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.missions-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.mission-mini-card {
+    background: #151B28;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.2s;
+    display: flex;
+}
+
+.mission-mini-card:hover {
+    transform: translateY(-3px);
+}
+
+.mission-mini-image {
+    width: 80px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1a1f2e;
+}
+
+.mission-mini-image span {
+    font-size: 12px;
+    color: #8A94A8;
+}
+
+.mission-mini-info {
+    padding: 12px;
+    flex: 1;
+}
+
+.mission-mini-info h4 {
+    font-size: 14px;
+    color: #E8EDF2;
+    margin-bottom: 4px;
+}
+
+.mission-mini-info p {
+    font-size: 12px;
+    color: #8A94A8;
+}
+
+@media (max-width: 768px) {
+    .scientist-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .scientist-photo-column {
+        order: -1;
+    }
+
+    .scientist-photo-placeholder {
+        height: 200px;
+    }
+}
+
+/* ======================================== */
+/* ГЛОССАРИЙ (СЛОВАРЬ ТЕРМИНОВ)             */
+/* ======================================== */
+
+/* Поиск */
+.glossary-search-form {
+    margin-bottom: 30px;
+}
+
+.search-wrapper {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.glossary-search-input {
+    flex: 1;
+    min-width: 250px;
+    padding: 12px 20px;
+    background: #151B28;
+    border: 1px solid #2A3341;
+    border-radius: 30px;
+    color: #E8EDF2;
+    font-size: 16px;
+}
+
+.glossary-search-input:focus {
+    outline: none;
+    border-color: #3B82F6;
+}
+
+.glossary-search-btn {
+    padding: 12px 24px;
+    background: #3B82F6;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.glossary-search-btn:hover {
+    background: #2563EB;
+}
+
+.clear-search {
+    color: #8A94A8;
+    text-decoration: none;
+    padding: 8px 16px;
+}
+
+.clear-search:hover {
+    color: #3B82F6;
+}
+
+/* Алфавитный указатель */
+.alphabet-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 40px;
+    padding: 15px;
+    background: #151B28;
+    border-radius: 16px;
+    justify-content: center;
+}
+
+.alphabet-link {
+    display: inline-block;
+    min-width: 40px;
+    padding: 8px 0;
+    text-align: center;
+    background: #1a1f2e;
+    border-radius: 8px;
+    color: #E8EDF2;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.alphabet-link:hover {
+    background: #3B82F6;
+    color: white;
+}
+
+.alphabet-link.active {
+    background: #3B82F6;
+    color: white;
+}
+
+.alphabet-link.disabled {
+    opacity: 0.3;
+    background: none;
+    cursor: not-allowed;
+}
+
+.alphabet-link.reset {
+    background: #2A3341;
+}
+
+/* Секции по буквам */
+.letter-section {
+    margin-bottom: 40px;
+}
+
+.letter-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #3B82F6;
+    border-bottom: 2px solid #2A3341;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Список терминов */
+.terms-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.term-item {
+    background: #151B28;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.2s;
+}
+
+.term-item:hover {
+    background: #1a1f2e;
+}
+
+.term-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    cursor: pointer;
+    flex-wrap: wrap;
+}
+
+.term-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #E8EDF2;
+    flex: 1;
+}
+
+.term-category {
+    font-size: 12px;
+    color: #8A94A8;
+    background: #1a1f2e;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.term-toggle {
+    background: none;
+    border: none;
+    color: #3B82F6;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 5px 10px;
+    transition: transform 0.2s;
+}
+
+.term-definition {
+    padding: 0 20px 20px 20px;
+    border-top: 1px solid #2A3341;
+    color: #A0AAB8;
+    line-height: 1.6;
+}
+
+.term-definition p {
+    margin-bottom: 15px;
+}
+
+.term-detail-link {
+    color: #3B82F6;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.term-detail-link:hover {
+    text-decoration: underline;
+}
+
+.term-item.expanded .term-header {
+    background: #1a1f2e;
+}
+
+/* Детальная страница термина */
+.term-article {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.term-title {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.term-category-badge {
+    display: inline-block;
+    background: #1a1f2e;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #8A94A8;
+}
+
+.term-definition-full, .term-advanced {
+    margin: 30px 0;
+}
+
+.term-definition-full h2, .term-advanced h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #3B82F6;
+}
+
+.term-definition-full p, .term-advanced p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* Результаты поиска */
+.glossary-results h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #E8EDF2;
+}
+
+.no-results {
+    text-align: center;
+    padding: 50px;
+    color: #8A94A8;
+    background: #151B28;
+    border-radius: 16px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .alphabet-link {
+        min-width: 32px;
+        font-size: 12px;
+    }
+
+    .term-title {
+        font-size: 36px;
+    }
+
+    .term-header {
+        gap: 10px;
+    }
+
+    .term-category {
+        order: 2;
+    }
+
+    .term-toggle {
+        order: 1;
+        margin-left: auto;
+    }
+}
+
+/* ======================================== */
+/* ТЕЛЕСКОПЫ                                */
+/* ======================================== */
+
+.telescopes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.telescope-card {
+    background: #151B28;
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.3s;
+    display: block;
+}
+
+.telescope-card:hover {
+    transform: translateY(-5px);
+}
+
+.telescope-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.telescope-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 15px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+.telescope-badge {
+    display: inline-block;
+    background: #3B82F6;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.telescope-info {
+    padding: 20px;
+}
+
+.telescope-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #E8EDF2;
+    margin-bottom: 5px;
+}
+
+.telescope-type {
+    font-size: 13px;
+    color: #3B82F6;
+    margin-bottom: 5px;
+}
+
+.telescope-location {
+    font-size: 12px;
+    color: #8A94A8;
+    margin-bottom: 10px;
+}
+
+.telescope-stats {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    color: #8A94A8;
+}
+
+/* Детальная страница телескопа */
+.telescope-hero {
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    margin: 20px 0;
+}
+
+.telescope-hero-content {
+    text-align: center;
+    color: white;
+}
+
+.telescope-hero-content h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.telescope-badges {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.badge {
+    background: rgba(0,0,0,0.6);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.telescope-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.images-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.image-card {
+    background: #151B28;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.image-placeholder {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.image-info {
+    padding: 15px;
+}
+
+.image-info h4 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.image-meta {
+    font-size: 12px;
+    color: #8A94A8;
+    margin-bottom: 10px;
+}
+
+.image-link {
+    color: #3B82F6;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* ======================================== */
+/* ОБЪЕКТЫ КОСМОСА                          */
+/* ======================================== */
+
+.objects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.object-card {
+    background: #151B28;
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.3s;
+    display: block;
+}
+
+.object-card:hover {
+    transform: translateY(-5px);
+}
+
+.object-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.object-category {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    color: white;
+}
+
+.object-info {
+    padding: 15px;
+}
+
+.object-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #E8EDF2;
+    margin-bottom: 8px;
+}
+
+.object-location, .object-distance, .object-telescope {
+    font-size: 12px;
+    color: #8A94A8;
+    margin-bottom: 4px;
+}
