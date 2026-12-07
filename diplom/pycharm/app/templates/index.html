@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Главная — Космические открытия{% endblock %}
+
+{% block content %}
+<section class="hero" style="background-image: url('/static/images/hero_bg.jpg'); background-size: cover; background-position: center;">
+    <div class="hero-content">
+        <h1>Реестр космических открытий</h1>
+        <a href="/discoveries" class="btn-primary">Исследовать открытия →</a>
+    </div>
+</section>
+
+<div class="container">
+    <!-- ======================================== -->
+    <!-- ПОСЛЕДНИЕ ОТКРЫТИЯ (из таблицы discoveries) -->
+    <!-- ======================================== -->
+    <section class="section">
+        <div class="section-header">
+            <h2>📡 Последние открытия</h2>
+            <a href="/discoveries" style="color: #3B82F6;">Смотреть все →</a>
+        </div>
+
+        {% if recent_discoveries %}
+        <div class="card-grid">
+            {% for disc in recent_discoveries %}
+            <div class="card">
+                <div class="card-meta">
+                    <span style="color: {{ disc.color_code or '#3B82F6' }}">{{ disc.category_name or 'Наука' }}</span>
+                </div>
+                <h3 class="card-title">
+                    <a href="/discoveries/{{ disc.id }}">{{ disc.title }}</a>
+                </h3>
+                <p class="card-excerpt">{{ disc.summary[:150] }}{% if disc.summary|length > 150 %}...{% endif %}</p>
+                <a href="/discoveries/{{ disc.id }}" class="card-link">Читать далее →</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>📭 Пока нет открытий. Добавьте данные в базу.</p>
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- ======================================== -->
+    <!-- КРУПНЫЕ СЕКЦИИ САЙТА (site_sections)      -->
+    <!-- В стиле NASA "More Topics from NASA"      -->
+    <!-- Работает как с картинками, так и без них  -->
+    <!-- ======================================== -->
+    {% if site_sections %}
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>🚀 Исследуйте космос</h2>
+                <p style="color: #8A94A8;">Выберите раздел, который вас интересует</p>
+            </div>
+
+            <div class="sections-grid">
+                {% for section in site_sections %}
+                <a href="{{ section.url }}" class="section-card">
+                    <!-- Фоновый слой -->
+                    <div class="section-bg" style="
+                        {% if section.background_image %}
+                            background-image: url('{{ section.background_image }}'); background-size: cover;
+                            background-position: center;
+                        {% else %}
+                            background: linear-gradient(135deg, #1a1f2e, #0B0E17); background-image: radial-gradient(#3B82F6 1px, transparent 1px);
+                            background-size: 30px 30px;
+                        {% endif %} "></div>
+
+                    <!-- Текст поверх -->
+                    <div class="section-overlay">
+                        <div class="section-icon">{{ section.icon or '' }}</div>
+                        <h3 class="section-name">{{ section.name }}</h3>
+                        <p class="section-description">{{ section.description or 'Исследуйте' }}</p>
+                        <span class="section-count">Смотреть</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- ======================================== -->
+    <!-- ГАЛЕРЕЯ ТЕЛЕСКОПОВ (опционально)         -->
+    <!-- ======================================== -->
+    <!--
+    {% if gallery_images %}
+    <section class="section">
+        <div class="section-header">
+            <h2>🔭 Лучшие снимки телескопов</h2>
+            <a href="/gallery" style="color: #3B82F6;">Вся галерея →</a>
+        </div>
+        <div class="gallery-grid">
+            {% for img in gallery_images %}
+            <div class="gallery-item">
+                <div class="gallery-placeholder">
+                    <span>🔭</span>
+                </div>
+                <div class="gallery-info">
+                    <p class="gallery-telescope">{{ img.telescope_name or 'Телескоп' }}</p>
+                    <p class="gallery-title">{{ img.title[:50] }}{% if img.title|length > 50 %}...{% endif %}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+    -->
+
+    <!-- ======================================== -->
+    <!-- СОБЫТИЕ ДНЯ (из таблицы timeline_events)  -->
+    <!-- ======================================== -->
+    <!--
+    {% if today_event %}
+    <section class="section today-event">
+        <div class="today-event-content">
+            <span class="today-event-icon">📅</span>
+            <h3>Сегодня в истории космоса</h3>
+            <p class="today-event-year">{{ today_event.year }}</p>
+            <p class="today-event-title">{{ today_event.title }}</p>
+            <p class="today-event-desc">{{ today_event.description[:150] }}{% if today_event.description|length > 150 %}...{% endif %}</p>
+        </div>
+    </section>
+    {% endif %}
+    -->
+
+    <!-- ======================================== -->
+    <!-- СЛУЧАЙНЫЙ ОБЪЕКТ КОСМОСА                 -->
+    <!-- ======================================== -->
+    <!--
+    {% if random_object %}
+    <section class="section">
+        <div class="section-header">
+            <h2>🌌 Объект дня</h2>
+            <a href="/objects" style="color: #3B82F6;">Все объекты →</a>
+        </div>
+        <div class="object-card">
+            <div class="object-icon">⭐</div>
+            <h3>{{ random_object.name }}</h3>
+            <p class="object-type">{{ random_object.type or 'Космический объект' }}</p>
+            {% if random_object.distance_light_years %}
+            <p class="object-distance">Расстояние: {{ random_object.distance_light_years }} световых лет</p>
+            {% endif %}
+        </div>
+    </section>
+    {% endif %}
+    -->
+</div>
+{% endblock %}

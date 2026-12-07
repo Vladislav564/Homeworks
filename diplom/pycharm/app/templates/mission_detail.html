@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}{{ mission.name }} — Космические миссии{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="breadcrumbs">
+        <a href="/">Главная</a> / 
+        <a href="/missions">Миссии</a> / 
+        <span>{{ mission.name }}</span>
+    </div>
+    
+    <article class="mission-article">
+        <!-- Hero-блок миссии -->
+        <div class="mission-hero" {% if mission.image_url %}style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.9)), url('{{ mission.image_url }}');"{% endif %}>
+            <div class="mission-hero-content">
+                <h1 class="mission-title">{{ mission.name }}</h1>
+                <div class="mission-badges">
+                    <span class="mission-badge">{{ mission.short_name or mission.name[:20] }}</span>
+                    <span class="mission-badge agency">{{ mission.agency or 'NASA' }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Основная информация -->
+        <div class="mission-content">
+            <div class="mission-stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🚀</div>
+                    <div class="stat-label">Запуск</div>
+                    <div class="stat-value">{{ mission.launch_date.strftime('%d %B %Y') if mission.launch_date else '—' }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🛸</div>
+                    <div class="stat-label">Завершение</div>
+                    <div class="stat-value">{{ mission.end_date.strftime('%d %B %Y') if mission.end_date else 'Активна' }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔬</div>
+                    <div class="stat-label">Открытий</div>
+                    <div class="stat-value">{{ mission.discoveries_count or 0 }}</div>
+                </div>
+            </div>
+            
+            <div class="mission-description-full">
+                <h2>О миссии</h2>
+                <p>{{ mission.description }}</p>
+            </div>
+            
+            <!-- Связанные открытия -->
+            {% if discoveries %}
+            <div class="related-discoveries">
+                <h2>🔭 Открытия, сделанные в рамках миссии</h2>
+                <div class="card-grid">
+                    {% for disc in discoveries %}
+                    <div class="card">
+                        <div class="card-meta">
+                            <span style="color: {{ disc.color_code or '#3B82F6' }}">{{ disc.category_name or 'Наука' }}</span>
+                            {% if disc.discovery_date %} | {{ disc.discovery_date.strftime('%Y') if disc.discovery_date else disc.discovery_date }}{% endif %}
+                        </div>
+                        <h3 class="card-title">
+                            <a href="/discoveries/{{ disc.id }}">{{ disc.title }}</a>
+                        </h3>
+                        <p class="card-excerpt">{{ disc.summary[:120] }}{% if disc.summary|length > 120 %}...{% endif %}</p>
+                        <a href="/discoveries/{{ disc.id }}" class="card-link">Читать далее →</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+            
+            <div class="back-link">
+                <a href="/missions" class="btn-secondary">← Ко всем миссиям</a>
+            </div>
+        </div>
+    </article>
+</div>
+{% endblock %}

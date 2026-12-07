@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if current_category %}
+        {{ current_category.name }} — Открытия
+    {% else %}
+        Все открытия
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="section">
+        <h1>
+            {% if current_category %}
+                {{ current_category.name }}
+            {% else %}
+                Все космические открытия
+            {% endif %}
+        </h1>
+
+        {% if current_category and current_category.description %}
+            <p style="color: #8A94A8; margin-bottom: 30px;">{{ current_category.description }}</p>
+        {% endif %}
+
+        <!-- Быстрые фильтры по категориям -->
+        <div class="filter-bar" style="margin-bottom: 30px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="/discoveries" class="filter-chip {% if not current_category %}active{% endif %}">Все</a>
+            {% for cat in all_categories %}
+            <a href="/discoveries?category={{ cat.slug }}" class="filter-chip {% if current_category and current_category.name == cat.name %}active{% endif %}">
+                {{ cat.name }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Карточки открытий -->
+        <div class="card-grid">
+            {% for disc in discoveries %}
+            <div class="card">
+                <div class="card-meta">
+                    <span style="color: {{ disc.color_code or '#3B82F6' }}">{{ disc.category_name or 'Без категории' }}</span>
+                    {% if disc.discovery_date %} | {{ disc.discovery_date.year }}{% endif %}
+                </div>
+                <h3 class="card-title">
+                    <a href="/discoveries/{{ disc.id }}">{{ disc.title }}</a>
+                </h3>
+                <p class="card-excerpt">{{ disc.summary[:120] }}{% if disc.summary|length > 120 %}...{% endif %}</p>
+                <a href="/discoveries/{{ disc.id }}">Читать далее →</a>
+            </div>
+            {% else %}
+            <p>В этой категории пока нет открытий.</p>
+            {% endfor %}
+        </div>
+
+        <!-- Переход на другие страницы -->
+        <div class="pagination">
+            {% if page > 1 %}
+                <a href="?page={{ page - 1 }}{% if current_category %}&category={{ current_category.slug }}{% endif %}">
+                    ← Предыдущая страница
+                </a>
+            {% else %}
+                <span style="color: #4a5568; padding: 8px 16px; background: #151B28; border-radius: 8px; opacity: 0.5; cursor: not-allowed;">
+                    ← Назад
+                </span>
+            {% endif %}
+
+            <span style="color: #8A94A8; padding: 8px 16px;">
+                Страница {{ page }}
+            </span>
+
+            {% if discoveries|length == 9 %}
+                <a href="?page={{ page + 1 }}{% if current_category %}&category={{ current_category.slug }}{% endif %}">
+                    Следующая страница →
+                </a>
+            {% else %}
+                <span style="color: #4a5568; padding: 8px 16px; background: #151B28; border-radius: 8px; opacity: 0.5; cursor: not-allowed;">
+                    Следующая страница →
+                </span>
+            {% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}

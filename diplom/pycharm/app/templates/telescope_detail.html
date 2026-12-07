@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}{{ telescope.name }} — Космические телескопы{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="breadcrumbs">
+        <a href="/">Главная</a> / 
+        <a href="/telescopes">Телескопы</a> / 
+        <span>{{ telescope.name }}</span>
+    </div>
+    
+    <div class="telescope-hero" {% if telescope.image_url %}style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.9)), url('{{ telescope.image_url }}');"{% endif %}>
+        <div class="telescope-hero-content">
+            <h1>{{ telescope.name }}</h1>
+            <div class="telescope-badges">
+                <span class="badge">{{ telescope.type }}</span>
+                <span class="badge">{{ telescope.wavelength_type }}</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="telescope-info-section">
+        <div class="telescope-stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📍</div>
+                <div class="stat-label">Расположение</div>
+                <div class="stat-value">{{ telescope.location or '—' }}</div>
+            </div>
+            {% if telescope.launch_date %}
+            <div class="stat-card">
+                <div class="stat-icon">🚀</div>
+                <div class="stat-label">Запуск</div>
+                <div class="stat-value">{{ telescope.launch_date.strftime('%d %B %Y') }}</div>
+            </div>
+            {% endif %}
+            {% if telescope.aperture %}
+            <div class="stat-card">
+                <div class="stat-icon">🔭</div>
+                <div class="stat-label">Диаметр зеркала</div>
+                <div class="stat-value">{{ telescope.aperture }} м</div>
+            </div>
+            {% endif %}
+            <div class="stat-card">
+                <div class="stat-icon">📸</div>
+                <div class="stat-label">Изображений</div>
+                <div class="stat-value">{{ telescope.images_count or 0 }}</div>
+            </div>
+        </div>
+        
+        <div class="telescope-description">
+            <h2>О телескопе</h2>
+            <div>{{ telescope.description | safe}}</div>
+        </div>
+        
+        {% if images %}
+        <div class="telescope-images">
+            <h2>📷 Изображения от {{ telescope.short_name or telescope.name }}</h2>
+            <div class="images-grid">
+                {% for img in images %}
+                <div class="image-card">
+                    <div class="image-placeholder" style="background-image: url('{{ img.image_url }}');">
+                        <div class="image-overlay">
+                            <span>🔭</span>
+                        </div>
+                    </div>
+                    <div class="image-info">
+                        <h4>{{ img.title }}</h4>
+                        <p class="image-meta">{{ img.release_date.strftime('%d.%m.%Y') if img.release_date else '—' }} | {{ img.wavelength or '—' }}</p>
+                        <a href="/gallery/{{ img.id }}" class="image-link">Подробнее →</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="back-link">
+            <a href="/telescopes" class="btn-secondary">← Ко всем телескопам</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

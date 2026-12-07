@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}{{ scientist.first_name }} {{ scientist.last_name }} — Учёные{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="breadcrumbs">
+        <a href="/">Главная</a> / 
+        <a href="/scientists">Учёные</a> / 
+        <span>{{ scientist.first_name }} {{ scientist.last_name }}</span>
+    </div>
+    
+    <article class="scientist-article">
+        <!-- Две колонки: информация слева, фото справа -->
+        <div class="scientist-layout">
+            <div class="scientist-info-column">
+                <h1 class="scientist-title">{{ scientist.first_name }} {{ scientist.last_name }}</h1>
+                
+                {% if scientist.birth_year %}
+                <div class="scientist-detail-year">
+                    📅 Год рождения: {{ scientist.birth_year }}
+                    {% if scientist.death_year %}
+                    — {{ scientist.death_year }}
+                    {% endif %}
+                </div>
+                {% endif %}
+                
+                {% if scientist.country %}
+                <div class="scientist-detail-country">
+                    🌍 Страна: {{ scientist.country }}
+                </div>
+                {% endif %}
+                
+                <div class="scientist-detail-stats">
+                    🔬 {{ scientist.discoveries_count or 0 }} научных открытий
+                </div>
+                
+                {% if scientist.main_achievement %}
+                <div class="scientist-achievement">
+                    <h3>Главное достижение</h3>
+                    <p>{{ scientist.main_achievement }}</p>
+                </div>
+                {% endif %}
+                
+                {% if scientist.biography %}
+                <div class="scientist-biography">
+                    <h3>Биография</h3>
+                    <div class="bio-content">{{ scientist.biography | safe }}</div>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="scientist-photo-column">
+                {% if scientist.image_url %}
+                <div class="scientist-photo">
+                    <img src="{{ scientist.image_url }}" alt="{{ scientist.first_name }} {{ scientist.last_name }}">
+                </div>
+                {% else %}
+                <div class="scientist-photo-placeholder">
+                    <span>👨‍🔬</span>
+                    <p>Фото временно недоступно</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Открытия учёного -->
+        {% if discoveries %}
+        <div class="scientist-discoveries">
+            <h2>Открытия в сфере космологии</h2>
+            <div class="card-grid">
+                {% for disc in discoveries %}
+                <div class="card">
+                    <div class="card-meta">
+                        <span style="color: {{ disc.color_code or '#3B82F6' }}">{{ disc.category_name or 'Наука' }}</span>
+                        {% if disc.role %}
+                        <span class="scientist-role-badge">{{ disc.role }}</span>
+                        {% endif %}
+                    </div>
+                    <h3 class="card-title">
+                        <a href="/discoveries/{{ disc.id }}">{{ disc.title }}</a>
+                    </h3>
+                    <p class="card-excerpt">{{ disc.summary[:120] }}{% if disc.summary|length > 120 %}...{% endif %}</p>
+                    <a href="/discoveries/{{ disc.id }}" class="card-link">Читать далее →</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Миссии учёного -->
+        {% if missions %}
+        <div class="scientist-missions">
+            <h2>Миссии, связанные с учёным</h2>
+            <div class="missions-mini-grid">
+                {% for mission in missions %}
+                <a href="/missions/{{ mission.id }}" class="mission-mini-card">
+                    <div class="mission-mini-image" {% if mission.image_url %}style="background-image: url('{{ mission.image_url }}');"{% endif %}>
+                        <span>{{ mission.short_name or mission.name[:15] }}</span>
+                    </div>
+                    <div class="mission-mini-info">
+                        <h4>{{ mission.name }}</h4>
+                        <p>{{ mission.launch_date.strftime('%Y') if mission.launch_date else '—' }}</p>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="back-link">
+            <a href="/scientists" class="btn-secondary">← Ко всем учёным</a>
+        </div>
+    </article>
+</div>
+{% endblock %}

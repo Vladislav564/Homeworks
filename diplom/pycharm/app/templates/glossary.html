@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Словарь космических терминов{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="section">
+        <h1> Глоссарий </h1>
+        <p style="color: #8A94A8; margin-bottom: 30px;">Научные понятия и термины простым языком</p>
+        
+        <!-- Поиск -->
+        <form method="GET" action="/glossary" class="glossary-search-form">
+            <div class="search-wrapper">
+                <input type="text" name="q" value="{{ search_query or '' }}" 
+                       placeholder="Поиск термина или определения..." 
+                       class="glossary-search-input">
+                <button type="submit" class="glossary-search-btn">🔍 Найти</button>
+                {% if search_query %}
+                <a href="/glossary" class="clear-search">✖ Очистить</a>
+                {% endif %}
+            </div>
+        </form>
+        
+        <!-- Алфавитный указатель -->
+        <div class="alphabet-nav">
+            {% for letter in 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ' %}
+                {% if letter in available_letters %}
+                    <a href="/glossary?letter={{ letter }}" class="alphabet-link {% if selected_letter == letter %}active{% endif %}">{{ letter }}</a>
+                {% else %}
+                    <span class="alphabet-link disabled">{{ letter }}</span>
+                {% endif %}
+            {% endfor %}
+            {% if selected_letter %}
+            <a href="/glossary" class="alphabet-link reset">Сбросить</a>
+            {% endif %}
+        </div>
+        
+        <!-- Результаты -->
+        {% if search_query %}
+            <!-- Режим поиска -->
+            <div class="glossary-results">
+                <h2>Результаты поиска: "{{ search_query }}"</h2>
+                {% if terms %}
+                    <div class="terms-list">
+                        {% for term in terms %}
+                        <div class="term-item" data-term-id="{{ term.id }}">
+                            <div class="term-header">
+                                <span class="term-title">{{ term.term }}</span>
+                                <span class="term-category">{{ term.category_name }}</span>
+                                <button class="term-toggle">▼</button>
+                            </div>
+                            <div class="term-definition" style="display: none;">
+                                <p>{{ term.definition }}</p>
+                                <a href="/glossary/term/{{ term.slug }}" class="term-detail-link">Подробнее →</a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="no-results">Ничего не найдено. Попробуйте другой запрос.</p>
+                {% endif %}
+            </div>
+        {% elif selected_letter %}
+            <!-- Режим фильтра по букве -->
+            <div class="glossary-results">
+                <h2>Термины на букву «{{ selected_letter }}»</h2>
+                {% if terms %}
+                    <div class="terms-list">
+                        {% for term in terms %}
+                        <div class="term-item" data-term-id="{{ term.id }}">
+                            <div class="term-header">
+                                <span class="term-title">{{ term.term }}</span>
+                                <span class="term-category">{{ term.category_name }}</span>
+                                <button class="term-toggle">▼</button>
+                            </div>
+                            <div class="term-definition" style="display: none;">
+                                <p>{{ term.definition }}</p>
+                                <a href="/glossary/term/{{ term.slug }}" class="term-detail-link">Подробнее →</a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="no-results">Нет терминов на эту букву.</p>
+                {% endif %}
+            </div>
+        {% else %}
+            <!-- Полный словарь по буквам -->
+            <div class="glossary-full">
+                {% for letter, letter_terms in terms_by_letter|dictsort %}
+                <div class="letter-section">
+                    <h2 class="letter-title">{{ letter }}</h2>
+                    <div class="terms-list">
+                        {% for term in letter_terms %}
+                        <div class="term-item" data-term-id="{{ term.id }}">
+                            <div class="term-header">
+                                <span class="term-title">{{ term.term }}</span>
+                                <span class="term-category">{{ term.category_name }}</span>
+                                <button class="term-toggle">▼</button>
+                            </div>
+                            <div class="term-definition" style="display: none;">
+                                <p>{{ term.definition }}</p>
+                                <a href="/glossary/term/{{ term.slug }}" class="term-detail-link">Подробнее →</a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+</div>
+
+<script>
+    // раскрытие/скрытие определения при клике на термин или кнопку
+    document.querySelectorAll('.term-item').forEach(item => {
+        const header = item.querySelector('.term-header');
+        const definition = item.querySelector('.term-definition');
+        const toggleBtn = item.querySelector('.term-toggle');
+        
+        const toggleDefinition = () => {
+            if (definition.style.display === 'none') {
+                definition.style.display = 'block';
+                toggleBtn.textContent = '▲';
+                item.classList.add('expanded');
+            } else {
+                definition.style.display = 'none';
+                toggleBtn.textContent = '▼';
+                item.classList.remove('expanded');
+            }
+        };
+        
+        // Клик по заголовку открывает/закрывает
+        header.addEventListener('click', (e) => {
+            if (e.target !== toggleBtn) {
+                toggleDefinition();
+            }
+        });
+        
+        // Клик по кнопке отдельно
+        toggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleDefinition();
+        });
+    });
+</script>
+{% endblock %}

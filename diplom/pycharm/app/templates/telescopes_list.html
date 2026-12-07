@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Космические телескопы и обсерватории{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="section">
+        <h1>🔭 Космические телескопы и обсерватории</h1>
+        <p style="color: #8A94A8; margin-bottom: 30px;">Инструменты, открывшие нам окно во Вселенную</p>
+        
+        <!-- Поиск -->
+        <form method="GET" action="/telescopes" class="search-form" style="margin-bottom: 40px;">
+            <input type="text" name="q" value="{{ search_query or '' }}" 
+                   placeholder="Поиск телескопа по названию..." 
+                   style="width: 100%; max-width: 400px; padding: 12px 20px; background: #151B28; border: 1px solid #2A3341; border-radius: 30px; color: white;">
+            <button type="submit" style="padding: 12px 28px; background: #3B82F6; border: none; border-radius: 30px; color: white; cursor: pointer;">Найти</button>
+        </form>
+        
+        <!-- Сетка телескопов -->
+        <div class="telescopes-grid">
+            {% for telescope in telescopes %}
+            <a href="/telescopes/{{ telescope.id }}" class="telescope-card">
+                <div class="telescope-image" style="background-image: url('{{ telescope.image_url or '/static/images/telescopes/default.jpg' }}');">
+                    <div class="telescope-overlay">
+                        <span class="telescope-badge">{{ telescope.short_name or telescope.name[:20] }}</span>
+                    </div>
+                </div>
+                <div class="telescope-info">
+                    <h3 class="telescope-name">{{ telescope.name }}</h3>
+                    <p class="telescope-type">{{ telescope.type }}</p>
+                    <p class="telescope-location">{{ telescope.location }}</p>
+                    <div class="telescope-stats">
+                        <span>📸 {{ telescope.images_count or 0 }} изображений</span>
+                        {% if telescope.launch_date %}
+                        <span>🚀 {{ telescope.launch_date.strftime('%Y') }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </a>
+            {% else %}
+            <div class="empty-state">
+                <p>🔭 Телескопы будут добавлены позже</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}{{ discovery.title }} — Космические открытия{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Навигация -->
+    <div class="breadcrumbs">
+        <a href="/">Главная</a> /
+        <a href="/discoveries">Открытия</a> /
+        <span>{{ discovery.title }}</span>
+    </div>
+
+    <!-- Основная статья -->
+    <article class="discovery-article">
+        <!-- Заголовок -->
+        <h1 class="discovery-title">{{ discovery.title }}</h1>
+
+        <!-- Мета-информация -->
+        <div class="discovery-meta">
+            {% if discovery.category %}
+            <span class="discovery-category" style="background: {{ discovery.color_code or '#3B82F6' }}20; color: {{ discovery.color_code or '#3B82F6' }}">
+                {{ discovery.category }}
+            </span>
+            {% endif %}
+
+            {% if discovery.discovery_date %}
+            <span class="discovery-date">📅 {{ discovery.discovery_date.strftime('%d %B %Y') if discovery.discovery_date else discovery.discovery_date }}</span>
+            {% endif %}
+
+        </div>
+
+        <!-- Главное изображение -->
+        {% if discovery.image_url %}
+        <div class="discovery-hero-image">
+            <img src="{{ discovery.image_url }}" alt="{{ discovery.title }}">
+            {% if discovery.image_credit %}
+            <div class="image-credit">📷 {{ discovery.image_credit }}</div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- Краткое описание (intro) -->
+        <div class="discovery-summary">
+            <p>{{ discovery.summary }}</p>
+        </div>
+
+        <!-- Полный текст статьи -->
+        <div class="discovery-content">
+            {{ discovery.full_content|safe }}
+        </div>
+
+        <!-- Учёные, совершившие открытие -->
+        {% if scientists %}
+        <div class="discovery-scientists">
+            <h3>👨‍🔬 Учёные, стоящие за открытием</h3>
+            <div class="scientists-list">
+                {% for scientist in scientists %}
+                <div class="scientist-card">
+                    {% if scientist.image_url %}
+                    <img src="{{ scientist.image_url }}" alt="{{ scientist.first_name }} {{ scientist.last_name }}" class="scientist-avatar">
+                    {% else %}
+                    <div class="scientist-avatar-placeholder">👨‍🔬</div>
+                    {% endif %}
+                    <div class="scientist-info">
+                        <h4>{{ scientist.first_name }} {{ scientist.last_name }}</h4>
+                        {% if scientist.country %}
+                        <p class="scientist-country">🌍 {{ scientist.country }}</p>
+                        {% endif %}
+                        {% if scientist.role %}
+                        <p class="scientist-role">{{ scientist.role }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Связанная миссия -->
+        {% if mission %}
+        <div class="discovery-mission">
+            <h3>🚀 Связанная миссия</h3>
+            <div class="mission-card">
+                <div class="mission-info">
+                    <h4>{{ mission.name }}</h4>
+                    <p>{{ mission.description[:200] }}{% if mission.description|length > 200 %}...{% endif %}</p>
+                    {% if mission.launch_date %}
+                    <p class="mission-date">Запуск: {{ mission.launch_date.strftime('%d %B %Y') if mission.launch_date else mission.launch_date }}</p>
+                    {% endif %}
+                    <a href="/missions/{{ mission.id }}" class="mission-link">Подробнее о миссии →</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Навигация между открытиями -->
+        <div class="discovery-navigation">
+            {% if prev_discovery %}
+            <a href="/discoveries/{{ prev_discovery.id }}" class="nav-prev">← {{ prev_discovery.title|truncate(40) }}</a>
+            {% endif %}
+            {% if next_discovery %}
+            <a href="/discoveries/{{ next_discovery.id }}" class="nav-next">{{ next_discovery.title|truncate(40) }} →</a>
+            {% endif %}
+        </div>
+    </article>
+</div>
+{% endblock %}

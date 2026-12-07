@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{{ term.term }} — Словарь космических терминов{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="breadcrumbs">
+        <a href="/">Главная</a> / 
+        <a href="/glossary">Словарь</a> / 
+        <span>{{ term.term }}</span>
+    </div>
+    
+    <article class="term-article">
+        <h1 class="term-title">{{ term.term }}</h1>
+        
+        <div class="term-meta">
+            <span class="term-category-badge">{{ term.category or 'Термин' }}</span>
+        </div>
+        
+        <div class="term-definition-full">
+            <h2>Определение</h2>
+            <p>{{ term.definition }}</p>
+        </div>
+        
+        {% if term.advanced_definition %}
+        <div class="term-advanced">
+            <h2>📚 Углублённое объяснение</h2>
+            <p>{{ term.advanced_definition | safe }}</p>
+        </div>
+        {% endif %}
+        
+        <div class="back-link">
+            <a href="/glossary" class="btn-secondary">← Вернуться к словарю</a>
+        </div>
+    </article>
+</div>
+{% endblock %}

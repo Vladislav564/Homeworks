@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Космические миссии{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="section">
+        <h1>🚀 Космические миссии</h1>
+        <p style="color: #8A94A8; margin-bottom: 30px;">Исследовательские программы и аппараты, изменившие наше понимание космоса</p>
+        
+        <!-- Поиск по миссиям -->
+        <form method="GET" action="/missions" class="search-form" style="margin-bottom: 40px;">
+            <input type="text" name="q" value="{{ search_query or '' }}" 
+                   placeholder="Поиск по названию миссии..." 
+                   style="width: 100%; max-width: 400px; padding: 12px 20px; background: #151B28; border: 1px solid #2A3341; border-radius: 30px; color: white;">
+            <button type="submit" style="padding: 12px 24px; background: #3B82F6; border: none; border-radius: 30px; color: white; cursor: pointer;">Найти</button>
+        </form>
+        
+        <!-- Сетка миссий -->
+        {% if missions %}
+        <div class="missions-grid">
+            {% for mission in missions %}
+            <a href="/missions/{{ mission.id }}" class="mission-card">
+                <div class="mission-image" style="background-image: url('{{ mission.image_url or '/static/images/missions/default.jpg' }}');">
+                    <div class="mission-overlay">
+                        <span class="mission-badge">{{ mission.short_name or mission.name[:20] }}</span>
+                    </div>
+                </div>
+                <div class="mission-info">
+                    <h3 class="mission-name">{{ mission.name }}</h3>
+                    <p class="mission-dates">
+                        {{ mission.launch_date.strftime('%Y') if mission.launch_date else '—' }}
+                        {% if mission.end_date %}
+                        — {{ mission.end_date.strftime('%Y') }}
+                        {% else %}
+                        — настоящее время
+                        {% endif %}
+                    </p>
+                    <p class="mission-agency">{{ mission.agency or 'Космическое агентство' }}</p>
+                    <p class="mission-description">{{ mission.description[:120] }}{% if mission.description|length > 120 %}...{% endif %}</p>
+                    <div class="mission-stats">
+                        <span>🔬 {{ mission.discoveries_count or 0 }} открытий</span>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        
+        <!-- Пагинация -->
+        {% if total > per_page %}
+        <div class="pagination">
+            {% if page > 1 %}
+            <a href="?page={{ page-1 }}{% if search_query %}&q={{ search_query }}{% endif %}">← Предыдущая</a>
+            {% endif %}
+            <span>Страница {{ page }} из {{ ((total-1)//per_page + 1) }}</span>
+            {% if page < ((total-1)//per_page + 1) %}
+            <a href="?page={{ page+1 }}{% if search_query %}&q={{ search_query }}{% endif %}">Следующая →</a>
+            {% endif %}
+        </div>
+        {% endif %}
+        
+        {% else %}
+        <div class="empty-state">
+            <p>🚀 По вашему запросу ничего не найдено</p>
+            <a href="/missions">Смотреть все миссии</a>
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

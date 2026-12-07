@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Поиск: {{ query }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="section">
+        <h1>🔍 Поиск</h1>
+        
+        <form method="GET" action="/search" style="margin: 30px 0;">
+            <input type="text" name="q" value="{{ query }}" 
+                   placeholder="Введите название открытия, учёного или телескопа..."
+                   style="width: 70%; padding: 12px; background: #151B28; border: 1px solid #2A3341; color: white; border-radius: 8px;">
+            <button type="submit" style="padding: 12px 24px; background: #3B82F6; border: none; color: white; border-radius: 8px; cursor: pointer;">Найти</button>
+        </form>
+        
+        {% if query %}
+            <div style="display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap;">
+                <a href="/search?q={{ query }}&type=all" style="color: {% if search_type == 'all' %}#3B82F6{% else %}#8A94A8{% endif %};">Все</a>
+                <a href="/search?q={{ query }}&type=discoveries" style="color: {% if search_type == 'discoveries' %}#3B82F6{% else %}#8A94A8{% endif %};">Открытия ({{ results.discoveries|length }})</a>
+                <a href="/search?q={{ query }}&type=scientists" style="color: {% if search_type == 'scientists' %}#3B82F6{% else %}#8A94A8{% endif %};">Учёные ({{ results.scientists|length }})</a>
+                <a href="/search?q={{ query }}&type=telescopes" style="color: {% if search_type == 'telescopes' %}#3B82F6{% else %}#8A94A8{% endif %};">Телескопы ({{ results.telescopes|length }})</a>
+                <a href="/search?q={{ query }}&type=objects" style="color: {% if search_type == 'objects' %}#3B82F6{% else %}#8A94A8{% endif %};">Объекты космоса ({{ results.objects|length }})</a>
+            </div>
+            
+            {% set total = results.discoveries|length + results.scientists|length + results.telescopes|length + results.objects|length %}
+            {% if total == 0 %}
+                <p style="color: #8A94A8;">Ничего не найдено. Попробуйте изменить запрос.</p>
+            {% else %}
+                <p style="color: #8A94A8; margin-bottom: 20px;">Найдено {{ total }} результатов</p>
+            {% endif %}
+            
+            <!-- Открытия -->
+            {% if results.discoveries %}
+            <h2 style="margin: 30px 0 20px;">📡 Открытия</h2>
+            <div class="card-grid">
+                {% for item in results.discoveries %}
+                <div class="card">
+                    <div class="card-meta">{{ item.category_name }}</div>
+                    <h3 class="card-title"><a href="/discoveries/{{ item.id }}">{{ item.title }}</a></h3>
+                    <p class="card-excerpt">{{ item.summary[:120] }}{% if item.summary|length > 120 %}...{% endif %}</p>
+                    <a href="/discoveries/{{ item.id }}">Читать далее →</a>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <!-- Учёные -->
+            {% if results.scientists %}
+            <h2 style="margin: 30px 0 20px;">👨‍🔬 Учёные</h2>
+            <div class="card-grid">
+                {% for item in results.scientists %}
+                <div class="card">
+                    <h3 class="card-title">{{ item.first_name }} {{ item.last_name }}</h3>
+                    <p>Страна: {{ item.country or 'не указана' }}</p>
+                    <a href="/scientists/{{ item.id }}">Подробнее →</a>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <!-- Телескопы -->
+            {% if results.telescopes %}
+            <h2 style="margin: 30px 0 20px;">🔭 Телескопы</h2>
+            <div class="card-grid">
+                {% for item in results.telescopes %}
+                <div class="card">
+                    <h3 class="card-title">{{ item.name }}</h3>
+                    <p>{{ item.type }} | {{ item.location or '—' }}</p>
+                    <a href="/telescopes/{{ item.id }}">Подробнее →</a>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <!-- Объекты космоса -->
+            {% if results.objects %}
+            <h2 style="margin: 30px 0 20px;">🌌 Объекты космоса</h2>
+            <div class="card-grid">
+                {% for item in results.objects %}
+                <div class="card">
+                    <div class="card-meta">{{ item.type }}</div>
+                    <h3 class="card-title"><a href="/objects/{{ item.id }}">{{ item.name }}</a></h3>
+                    <p>Расстояние: {{ item.distance_light_years }} св. лет</p>
+                    <a href="/objects/{{ item.id }}">Подробнее →</a>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

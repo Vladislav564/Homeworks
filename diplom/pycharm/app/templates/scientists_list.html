@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Учёные и исследователи космоса{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="section">
+        <h1>👨‍🔬 Учёные и исследователи космоса</h1>
+        <p style="color: #8A94A8; margin-bottom: 30px;">Люди, изменившие наше понимание Вселенной</p>
+        
+        <!-- Поиск -->
+        <form method="GET" action="/scientists" class="search-form" style="margin-bottom: 40px;">
+            <input type="text" name="q" value="{{ search_query or '' }}" 
+                   placeholder="Поиск по имени учёного, открытию или миссии..." 
+                   style="width: 100%; max-width: 450px; padding: 12px 20px; background: #151B28; border: 1px solid #2A3341; border-radius: 30px; color: white;">
+            <button type="submit" style="padding: 12px 28px; background: #3B82F6; border: none; border-radius: 30px; color: white; cursor: pointer;">Найти</button>
+        </form>
+        
+        <!-- Сетка учёных -->
+        {% if scientists %}
+        <div class="scientists-grid">
+            {% for scientist in scientists %}
+            <a href="/scientists/{{ scientist.id }}" class="scientist-card">
+                <div class="scientist-image">
+                    {% if scientist.image_url %}
+                    <img src="{{ scientist.image_url }}" alt="{{ scientist.first_name }} {{ scientist.last_name }}">
+                    {% else %}
+                    <div class="scientist-image-placeholder">👨‍🔬</div>
+                    {% endif %}
+                </div>
+                <div class="scientist-info">
+                    <h3 class="scientist-name">{{ scientist.first_name }} {{ scientist.last_name }}</h3>
+                    {% if scientist.birth_year %}
+                    <p class="scientist-year">📅 {{ scientist.birth_year }} г.р.</p>
+                    {% endif %}
+                    {% if scientist.country %}
+                    <p class="scientist-country">🌍 {{ scientist.country }}</p>
+                    {% endif %}
+                    <div class="scientist-stats">
+                        <span>🔬 {{ scientist.discoveries_count or 0 }} открытий</span>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        
+        <!-- Пагинация -->
+        {% if total > per_page %}
+        <div class="pagination">
+            {% if page > 1 %}
+            <a href="?page={{ page-1 }}{% if search_query %}&q={{ search_query }}{% endif %}">← Предыдущая</a>
+            {% endif %}
+            <span>Страница {{ page }} из {{ ((total-1)//per_page + 1) }}</span>
+            {% if page < ((total-1)//per_page + 1) %}
+            <a href="?page={{ page+1 }}{% if search_query %}&q={{ search_query }}{% endif %}">Следующая →</a>
+            {% endif %}
+        </div>
+        {% endif %}
+        
+        {% else %}
+        <div class="empty-state">
+            <p>👨‍🔬 По вашему запросу ничего не найдено</p>
+            <a href="/scientists">Смотреть всех учёных</a>
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

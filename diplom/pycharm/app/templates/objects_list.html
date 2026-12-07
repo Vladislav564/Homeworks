@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Объекты космоса{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="section">
+        <h1>🌌 Объекты космоса</h1>
+        <p style="color: #8A94A8; margin-bottom: 30px;">Галактики, туманности, звёзды и скопления — главные достопримечательности Вселенной</p>
+        
+        <!-- Поиск -->
+        <form method="GET" action="/objects" class="search-form" style="margin-bottom: 40px;">
+            <input type="text" name="q" value="{{ search_query or '' }}" 
+                   placeholder="Поиск по названию, типу или созвездию..." 
+                   style="width: 100%; max-width: 400px; padding: 12px 20px; background: #151B28; border: 1px solid #2A3341; border-radius: 30px; color: white;">
+            <button type="submit" style="padding: 12px 28px; background: #3B82F6; border: none; border-radius: 30px; color: white; cursor: pointer;">Найти</button>
+        </form>
+        
+        <!-- Сетка объектов -->
+        <div class="objects-grid">
+            {% for obj in objects %}
+            <div class="object-card">
+                <div class="object-image" style="background-image: url('{{ obj.image_url or '/static/images/objects/default.jpg' }}');">
+                    <div class="object-category">{{ obj.type or 'Объект' }}</div>
+                </div>
+                <div class="object-info">
+                    <h3 class="object-name">{{ obj.name }}</h3>
+                    {% if obj.constellation %}
+                    <p class="object-location">📍 {{ obj.constellation }}</p>
+                    {% endif %}
+                    {% if obj.distance_light_years %}
+                    <p class="object-distance">📏 {{ obj.distance_light_years }} св. лет</p>
+                    {% endif %}
+                    {% if obj.telescope_name %}
+                    <p class="object-telescope">📷 Снимок: {{ obj.telescope_short_name or obj.telescope_name }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>🌍 Объекты космоса будут добавлены позже</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}
