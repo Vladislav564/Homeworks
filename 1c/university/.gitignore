@@ -1,0 +1,8 @@
+# 1С служебные файлы
+ConfigDumpInfo.xml
+DumpFilesIndex.txt
+
+# Двоичные файлы конфигурации
+*.cf
+*.cfe
+*.dt
